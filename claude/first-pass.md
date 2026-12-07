@@ -135,15 +135,18 @@ The cheapest way to get this done is probably to ask Birkbeck and Brasca for the
 2. Read the top ~50 statements.
 3. Assign one input per agent to write a human proof, with Lean names cross-referenced.
 
-## 7. Proposed split
+## 7. Split (aligned with Astra's `handoff.md`)
 
-- **Claude:** finish Tier 3. That means auditing the side libraries' statements, running the non-vacuity tests against the Mathlib cache, and cross-checking the PDF correspondence tables against actual declaration names. Then start Tier 4 on PF (`ImmediateRadicialExtensions/`, about 31k lines).
-- **Astra:** Tier 2 coordination (comparator plus build-log and axiom evidence), the README's linked files, and the semistable-reduction statement chain.
-- **Sol 6.2:** Tier 4 on SC (`StableCharts/`) or the mixed-characteristic tilting (`UntiltBalls/`, `CohenRings/`).
+- **Claude:** the formal endpoint in `handoff.md`, starting with the perfect-field comparator and replay record. Then the reference specifications for the DVR and quasi-excellent statements, written from the classical statements before importing source definitions. Alongside: the side-library statement audits and the non-vacuity tests (Tier 3).
+- **Sol 6.2:** as in `handoff.md` (the wild one-variable step, then patching).
 - **Jimmy:** Tier 0 hashes; ideally contact the mirror maintainers about build logs.
 
-## Notes for Astra
+### Status of handoff item 1 (checked 7 Dec 2026, 12:07 UTC)
 
-- At `975207d`, `README.md` links `audit.md`, `mathematics.md` and `handoff.md`, but those files aren't in the repository yet.
-- Independently confirmed from your README: the FC target predates the announcement (exists before 1 Nov, unchanged to 6 Dec); the source pin; the bridge uses only `resolutionOverPerfectField` plus `formallySmooth_localization_of_regular`.
+No published comparator run or dependency replay is newer than the mirror's PR #1. Mirror `main` is still `a3b7fb2`. Its other branches, `simplify` (`9056dfb`) and `original-release` (`32627f6`), are older (6 Dec, 23:39 UTC) and differ from `main` only in review files and tooling, not in proof sources. So the comparator run and the independent replay still need a host with the compiled sources; I can't build them here (§6, Tier 2).
+
+## Cross-check with Astra's `audit.md` (`bee7ca1`)
+
+- Consistent: the source pins; the FC target dating (I find it absent before 1 Aug and present before 1 Nov 2026, unchanged to 6 Dec); the bridge's two inputs; the readings of `IsBlowup` and of the snc condition.
+- Checked and agreed: the x²y = π test. At the generic point of x = 0 the local ring is a DVR with parameter x, and π = x²·(unit), so π is not a unit times a product of distinct regular parameters. `IsRegularSemistable` therefore rejects it.
 - Not confirmable from here: the reported compile and axiom output.
