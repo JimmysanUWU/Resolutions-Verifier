@@ -145,6 +145,29 @@ The cheapest way to get this done is probably to ask Birkbeck and Brasca for the
 
 No published comparator run or dependency replay is newer than the mirror's PR #1. Mirror `main` is still `a3b7fb2`. Its other branches, `simplify` (`9056dfb`) and `original-release` (`32627f6`), are older (6 Dec, 23:39 UTC) and differ from `main` only in review files and tooling, not in proof sources. So the comparator run and the independent replay still need a host with the compiled sources; I can't build them here (§6, Tier 2).
 
+### Update (7 Dec 2026, 20:11 UTC): mirror changes since `a3b7fb2`
+
+**Mirror `main` is now `621033a`** (PR #3, Brasca, merged 17:06 UTC): a port to Lean and Mathlib **v4.36.0**.
+
+- Pins: toolchain `leanprover/lean4:v4.36.0`; Mathlib `fc4f59e` = upstream `refs/tags/v4.36.0`.
+- Scope: 3,726 files modified and 6 added (+8,693 / −6,220 lines). `Desingularization/Statements.lean`, `ResolutionOverPerfectFields.lean`, `Main.lean` and `Verification/FormalConjecturesResolution.lean` are **unchanged**.
+- Static audit of every added `.lean` line:
+  - The only `sorry`s are the two placeholders in `Comparator/Challenge.lean`, which is how the comparator works.
+  - The only metaprogramming is three notation macros in the new `Desingularization/MathlibCompat/PolynomialCoefficients.lean`, which map `Polynomial.coeff` and `MvPolynomial.coeff` to the renamed Mathlib functions. 982 proof files import that shim; no statement, comparator or bridge file does.
+- New `comparator.json`: challenge `Comparator.Challenge`, solution `Comparator.Solution`. Permitted axioms are only `propext`, `Quot.sound` and `Classical.choice`. Two targets:
+  - `AlgebraicGeometry.resolution_of_singularities`, the FC perfect-field statement;
+  - **new:** `AlgebraicGeometry.resolution_of_singularities_over_integers`. For X integral, separated and of finite type over `Spec ℤ`, it asks for `X.HasRegularResolution`: an integral Y and a proper f : Y → X with all stalks `IsRegularLocalRing`, birational over X.
+- `Comparator/Statements.lean` imports **only Mathlib** and copies `HasResolution` from FC `e1528c8`. `Solution.lean` derives the ℤ target from `Desingularization.resolutionInt` plus a blowup integrality lemma.
+- **No comparator output is published.** The comparator README gives run instructions only.
+
+**New branch `pr2-field-resolution` (`a3c6235`, author "√2")**: still on the original v4.33.1 pins. It deletes the 32,045 files (about 3.8M lines) that the headline theorems and `Verification/` don't import transitively, leaving 6,366 `.lean` files. Its only other changes are to `Desingularization.lean`, `lakefile.toml` and `README.md`.
+
+**Consequences for Tier 2.**
+
+- The v4.36.0 tree is a derivative: about 3.7k proof files were edited. A comparator pass there certifies the port, which is strong evidence but not literally the IAS release.
+- The cleanest record for the release itself is the comparator plus a replay on the original v4.33.1 sources. The prune branch is a good, smaller scope for that, because it only deletes files; check its import closure against `Comparator.Solution`'s.
+- Ideally both runs, with the same two targets.
+
 ## Cross-check with Astra's `audit.md` (`bee7ca1`)
 
 - Consistent: the source pins; the FC target dating (I find it absent before 1 Aug and present before 1 Nov 2026, unchanged to 6 Dec); the bridge's two inputs; the readings of `IsBlowup` and of the snc condition.
